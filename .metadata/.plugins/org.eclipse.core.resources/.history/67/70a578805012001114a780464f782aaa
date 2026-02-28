@@ -1,0 +1,25 @@
+package com.lpu;
+
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.EntityManagerFactory;
+import jakarta.persistence.EntityTransaction;
+import jakarta.persistence.Persistence;
+
+public class EmpDao {
+	
+	private static EntityManagerFactory emf=Persistence.createEntityManagerFactory("dev");
+	
+	public Employee saveData(Employee e) {
+		
+		EntityManager em=emf.createEntityManager();
+		EntityTransaction tr=em.getTransaction();
+		
+		tr.begin();
+		em.persist(e);
+		tr.commit();
+		em.close();
+		return e;
+		
+	}
+
+}

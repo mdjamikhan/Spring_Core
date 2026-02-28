@@ -1,0 +1,57 @@
+package com.lpu;
+
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.servlet.ModelAndView;
+
+@Controller
+
+public class controller {
+	
+ 	@RequestMapping("/hi")
+	public String takeRequstHii() {
+	    return "page.jsp";
+	}
+ 	@RequestMapping("/data")
+ 	public String sendData( Model model) {
+ 		model.addAttribute("name","jami");
+ 		model.addAttribute("phone",977364);
+ 		return "display.jsp";
+ 		
+ 	}
+ 	
+ 	@RequestMapping("/data2")
+ 	
+ 	public ModelAndView sendData2(ModelAndView mv) {
+ 		mv.addObject("name","MD jami khan");
+ 		mv.addObject("phone",122334);
+ 		mv.setViewName("display.jsp");
+ 		
+ 		return mv;
+ 		
+ 	}
+ 	@RequestMapping("/reg")
+ 	public ModelAndView register(@RequestParam (value="name")String name, @RequestParam(value="phone")String phone,@RequestParam(value="email")String email ) {
+ 		
+ 		System.out.println(name);
+ 		System.out.println(email);
+ 		System.out.println(phone);
+ 		
+ 		ModelAndView mv=new ModelAndView();
+ 		mv.addObject("name",name);
+ 		mv.addObject("phone",phone);
+
+ 		mv.addObject("email",email);
+
+ 		
+ 		//return 0;
+ 		
+ 		
+ 		
+ 	}
+ 
+	
+
+}

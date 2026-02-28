@@ -1,0 +1,7 @@
+INDEX VERSION 1.4+/Users/mjamik/Downloads/SprinBoot/.metadata/.plugins/org.eclipse.wst.jsdt.core/indexes
+1610582418.index
+2206907622.index
+2018381432.index
+59591850.index
+3574316846.index
+1722062897.index
